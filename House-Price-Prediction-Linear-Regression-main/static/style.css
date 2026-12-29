@@ -1,0 +1,1195 @@
+/* ==========================================================================
+   House Price Prediction Using Linear Regression — Styling
+   Exact Reference Layout: Full-Width Upload Card + Side-by-Side Split Cards
+   ========================================================================== */
+
+:root {
+  --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Primary Gradients */
+  --grad-hero-text: linear-gradient(90deg, #2563EB 0%, #7C3AED 45%, #EC4899 100%);
+  --grad-btn-predict: linear-gradient(90deg, #4F46E5 0%, #7C3AED 50%, #EC4899 100%);
+  --grad-btn-browse: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+  --grad-icon-purple: linear-gradient(135deg, #4F46E5 0%, #8B5CF6 100%);
+  --grad-bhk-active: linear-gradient(135deg, #5B5BF7 0%, #8B5CF6 100%);
+  
+  /* Neutral & Dark Accents */
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --text-subtle: #94A3B8;
+  --bg-page: #F6F8FD;
+  --card-bg: #FFFFFF;
+  --card-border: rgba(226, 232, 240, 0.85);
+  --card-shadow: 0 12px 32px rgba(15, 23, 42, 0.05), 0 3px 8px rgba(15, 23, 42, 0.02);
+  --card-shadow-hover: 0 18px 40px rgba(15, 23, 42, 0.07), 0 6px 14px rgba(15, 23, 42, 0.03);
+  
+  /* Green Result Theme */
+  --price-card-bg: #F8FDF9;
+  --price-card-border: #BBF7D0;
+  --price-card-icon-bg: #D1FAE5;
+  --price-text-title: #065F46;
+  --price-text-sub: #047857;
+  --price-text-bold: #064E3B;
+  --price-text-words: #047857;
+}
+
+/* Global Reset & Strict Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ambient Background Pastel Blurs */
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.glow-top-left {
+  top: -100px;
+  left: -80px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(199, 210, 254, 0.7) 0%, rgba(224, 231, 255, 0.2) 70%, transparent 100%);
+}
+
+.glow-top-right {
+  top: -80px;
+  right: -50px;
+  width: 600px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(251, 207, 232, 0.65) 0%, rgba(253, 230, 138, 0.2) 60%, transparent 100%);
+}
+
+.glow-bottom-center {
+  bottom: -150px;
+  left: 25%;
+  width: 700px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(209, 250, 229, 0.5) 0%, rgba(224, 231, 255, 0.3) 60%, transparent 100%);
+}
+
+/* App Main Container */
+.app-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: none; /* Full width: expands across entire browser viewport */
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px clamp(20px, 3.2vw, 56px) 32px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   1. Header & Hero Section (Two-Column Layout: Text Column + House Image Column)
+   ========================================================================== */
+.hero-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(460px, 53.5%); /* Preserved fixed house image width */
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+  position: relative;
+  min-height: 220px; /* Increased house & header height by ~22% (20–25% range) */
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.hero-content {
+  min-width: 0;
+  max-width: 100%;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-header-top {
+  display: flex;
+  align-items: flex-start; /* Aligns squircle icon directly with enlarged title */
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.hero-icon-squircle {
+  width: 58px; /* Enlarged home icon squircle (56–64px range) */
+  height: 58px;
+  border-radius: 16px;
+  background: var(--grad-icon-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Gentle multi-layered ambient glow behind purple header icon */
+  box-shadow: 
+    0 10px 26px rgba(79, 70, 229, 0.36),
+    0 0 22px rgba(139, 92, 246, 0.28);
+  flex-shrink: 0;
+  margin-top: 2px; /* Precision alignment with title cap-height */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-icon-squircle:hover {
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 
+    0 12px 30px rgba(79, 70, 229, 0.44),
+    0 0 28px rgba(139, 92, 246, 0.36);
+}
+
+.hero-house-svg {
+  width: 30px;
+  height: 30px;
+  color: #FFFFFF;
+}
+
+.hero-headings {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hero-title {
+  font-size: clamp(28px, 2.8vw, 44px); /* Desktop: prominent single line */
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: var(--text-main);
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.gradient-text {
+  background: var(--grad-hero-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.hero-subtitle {
+  font-size: clamp(17px, 1.45vw, 23px); /* Desktop: ~22px bold dark-blue */
+  font-weight: 700;
+  color: #1E3A8A;
+  margin-top: 6px;
+  letter-spacing: -0.3px;
+}
+
+.hero-description {
+  font-size: clamp(14.8px, 1.16vw, 17.8px);
+  color: #475569;
+  line-height: 1.5; /* 1.5 line height for comfortable readability */
+  margin-top: 12px;
+  font-weight: 450;
+  max-width: 630px; /* Widened text section utilizing available empty space before house image */
+}
+
+/* Header Luxury Villa Column (Height increased by ~22%; horizontal width and position fixed) */
+.hero-visual {
+  position: relative;
+  width: 100%;
+  height: 220px; /* Displayed height increased by 20–25% (from 180px to 220px) */
+  min-width: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  z-index: 1;
+  overflow: visible;
+}
+
+/* Subtle ambient dusk lighting behind the house (soft lavender, pale blue, warm pink tones) */
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  right: 2%;
+  top: 5%;
+  width: 92%;
+  height: 90%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 65% 50%,
+    rgba(254, 215, 170, 0.35) 0%,   /* Warm golden dusk interior light */
+    rgba(244, 114, 182, 0.22) 36%,  /* Sunset rose */
+    rgba(199, 210, 254, 0.26) 62%,  /* Pale lilac atmosphere */
+    transparent 82%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Gentle warm light bloom focused around illuminated windows & terrace */
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  right: 10%;
+  bottom: 10%;
+  width: 58%;
+  height: 58%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(251, 191, 36, 0.26) 0%,    /* Soft warm golden window glow */
+    rgba(244, 114, 182, 0.14) 48%,  /* Warm pink ambient */
+    transparent 75%
+  );
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.luxury-house-image {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: right center; /* Fixed right edge; extends further toward left */
+  user-select: none;
+  /* Dual drop-shadow for warm window bloom & crisp evening atmospheric illumination */
+  filter: 
+    drop-shadow(0 4px 16px rgba(251, 191, 36, 0.24))
+    drop-shadow(0 8px 24px rgba(124, 58, 237, 0.14));
+  /* Smooth, subtle gradient fade on the very left edge so trees seamlessly blend into background */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.6) 3%, black 8%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.6) 3%, black 8%);
+  transition: filter 0.3s ease;
+}
+
+/* ==========================================================================
+   Dashboard Main Layout (Top Full Card + Bottom Split Cards)
+   ========================================================================== */
+.dashboard-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Common Card Styling */
+.card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 22px 26px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: box-shadow 0.25s ease;
+}
+
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  min-width: 0;
+  gap: 14px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.header-icon-squircle {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--grad-icon-purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+  flex-shrink: 0;
+}
+
+.header-svg-icon {
+  width: 24px;
+  height: 24px;
+  color: #FFFFFF;
+}
+
+.header-text-container {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card-title {
+  font-size: clamp(23px, 1.7vw, 26px); /* 24–26px bold dark navy */
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.card-subtitle {
+  font-size: clamp(15px, 1.1vw, 16.5px); /* 16–17px darker slate */
+  color: #334155;
+  font-weight: 500;
+  margin-top: 4px;
+  line-height: 1.45;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   2. Full-Width Historical Data Upload Section
+   ========================================================================== */
+.upload-main-card {
+  width: 100%;
+}
+
+/* Status Indicator at Upper Right: "✓ 5/5 Datasets Ready" */
+.upload-progress-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #E8FDF0;
+  border: 1.5px solid #BBF7D0;
+  color: #15803D;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 15px; /* 14–15px font weight 600 */
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.badge-check-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #22C55E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.badge-check-svg {
+  width: 12px;
+  height: 12px;
+  color: #FFFFFF;
+}
+
+.upload-progress-badge.pending-status {
+  background: #F1F5F9;
+  border-color: #E2E8F0;
+  color: #334155;
+}
+
+.upload-progress-badge.pending-status .badge-check-circle {
+  background: #94A3B8;
+}
+
+/* 5 Horizontal Upload Cards */
+.upload-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.year-upload-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.year-upload-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Top Year Badges */
+.year-badge {
+  text-align: center;
+  font-size: 18px; /* 17–19px font weight 700 */
+  font-weight: 700;
+  padding: 8px 6px;
+  border-radius: 12px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+/* Year Color Themes — Enhanced Contrast & Subtle Glow */
+/* 2022: Blue */
+.card-theme-blue .year-badge { background: #E2EAFD; color: #0022F5; }
+.card-theme-blue .drop-zone { border-color: rgba(59, 130, 246, 0.45); }
+.card-theme-blue .drop-zone:hover,
+.card-theme-blue .drop-zone.drag-over { 
+  border-color: #2563EB; 
+  background: #F8FAFF; 
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.12);
+}
+
+/* 2023: Purple */
+.card-theme-purple .year-badge { background: #EDE5FE; color: #1A0AF4; }
+.card-theme-purple .drop-zone { border-color: rgba(139, 92, 246, 0.45); }
+.card-theme-purple .drop-zone:hover,
+.card-theme-purple .drop-zone.drag-over { 
+  border-color: #7C3AED; 
+  background: #FAF8FF; 
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.12);
+}
+
+/* 2024: Pink */
+.card-theme-pink .year-badge { background: #FDE0F8; color: #7E22CE; }
+.card-theme-pink .drop-zone { border-color: rgba(236, 72, 153, 0.45); }
+.card-theme-pink .drop-zone:hover,
+.card-theme-pink .drop-zone.drag-over { 
+  border-color: #DB2777; 
+  background: #FFF9FC; 
+  box-shadow: 0 4px 16px rgba(219, 39, 119, 0.12);
+}
+
+/* 2025: Peach */
+.card-theme-peach .year-badge { background: #FFEBE4; color: #C2410C; }
+.card-theme-peach .drop-zone { border-color: rgba(249, 115, 22, 0.45); }
+.card-theme-peach .drop-zone:hover,
+.card-theme-peach .drop-zone.drag-over { 
+  border-color: #EA580C; 
+  background: #FFFBF7; 
+  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.12);
+}
+
+/* 2026: Mint */
+.card-theme-mint .year-badge { background: #E6F9F1; color: #006320; }
+.card-theme-mint .drop-zone { border-color: rgba(34, 197, 94, 0.45); }
+.card-theme-mint .drop-zone:hover,
+.card-theme-mint .drop-zone.drag-over { 
+  border-color: #16A34A; 
+  background: #F7FEFA; 
+  box-shadow: 0 4px 16px rgba(22, 163, 74, 0.12);
+}
+
+/* Dashed Drop Zone Container */
+.drop-zone {
+  border: 1.5px dashed;
+  border-radius: 14px;
+  background: #FFFFFF;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 215px;
+  min-height: 215px;
+  max-height: 215px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.file-input-hidden {
+  display: none;
+}
+
+.drop-state {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 0 4px;
+}
+
+/* Idle State */
+.cloud-icon-wrapper {
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.cloud-upload-svg {
+  width: 36px;
+  height: 36px;
+  color: #6366F1;
+  filter: drop-shadow(0 3px 6px rgba(99, 102, 241, 0.22));
+}
+
+.drop-instruction {
+  font-size: 16.5px; /* 16–17px, font weight 600 */
+  font-weight: 600;
+  color: #0F172A; /* Dark navy */
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.or-separator {
+  font-size: 13px;
+  color: #64748B;
+  font-weight: 500;
+  margin: 3px 0;
+}
+
+.btn-browse {
+  background: var(--grad-btn-browse);
+  color: #FFFFFF;
+  border: none;
+  font-family: inherit;
+  font-size: 15.5px; /* 15–16px, font weight 600 */
+  font-weight: 600;
+  padding: 7px 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(79, 70, 229, 0.26);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-browse:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(79, 70, 229, 0.35);
+}
+
+.file-formats-text {
+  margin-top: 7px;
+  font-size: 13.5px; /* 13–14px with improved contrast */
+  color: #475569;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.file-formats-text .ext-note {
+  font-size: 12px;
+  color: #64748B;
+  font-weight: 500;
+  display: block;
+}
+
+/* Uploaded / Success State */
+.drop-state-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.drop-state-success .status-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #DCFCE7;
+  color: #15803D;
+  margin-bottom: 3px;
+  flex-shrink: 0;
+}
+
+.drop-state-success .status-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.drop-state-success .file-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0F172A;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  padding: 0 6px;
+  box-sizing: border-box;
+  line-height: 1.35;
+}
+
+.drop-state-success .file-rows-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #334155;
+  padding: 3px 12px;
+  border-radius: 12px;
+  white-space: nowrap;
+  margin: 4px 0 8px;
+}
+
+.badge-db-svg {
+  width: 14px;
+  height: 14px;
+  color: #475569;
+}
+
+/* Red Outline Remove Button with Trash Icon */
+.btn-remove-file {
+  background: #FFFFFF;
+  border: 1.5px solid #F87171;
+  color: #DC2626;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-remove-file:hover {
+  background: #FEF2F2;
+  border-color: #EF4444;
+  color: #DC2626;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.18);
+}
+
+.trash-svg {
+  width: 14px;
+  height: 14px;
+  color: #EF4444;
+}
+
+.btn-remove-file:hover .trash-svg {
+  color: #DC2626;
+}
+}
+
+/* Error State */
+.drop-state-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.drop-state-error .status-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  background: #FEE2E2;
+  color: #DC2626;
+  margin-bottom: 2px;
+  flex-shrink: 0;
+}
+
+.drop-state-error .error-msg {
+  font-size: 10px;
+  color: #DC2626;
+  line-height: 1.3;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 2px;
+  text-align: center;
+  max-height: 44px;
+}
+
+.btn-retry {
+  background: #FEE2E2;
+  color: #DC2626;
+  border: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 3px;
+}
+
+/* Spinner */
+.spinner {
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid #E2E8F0;
+  border-top-color: #6366F1;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.loading-text {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   3. Bottom Split Row: Predict (Left ~50%) & Estimated Price (Right ~50%)
+   ========================================================================== */
+.bottom-split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  align-items: stretch; /* Equal height for both cards! */
+}
+
+/* Left Card: Predict House Price */
+.predict-main-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group {
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.form-label {
+  display: block;
+  font-size: 16px; /* 16px, font weight 700 */
+  font-weight: 700;
+  color: #0F172A; /* Dark navy */
+  margin-bottom: 8px;
+  letter-spacing: -0.2px;
+}
+
+/* BHK 4 Buttons in 1 Row */
+.bhk-options-group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.btn-bhk {
+  height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
+  font-family: inherit;
+  font-size: 16.5px; /* 16–17px, font weight 600 */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.btn-bhk:hover:not(.active) {
+  border-color: #94A3B8;
+  background: #F8FAFC;
+  transform: translateY(-1px);
+}
+
+.btn-bhk.active {
+  background: var(--grad-bhk-active);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(91, 91, 247, 0.38);
+  transform: scale(1.02);
+  font-weight: 700;
+}
+
+/* Area Input with Unit Addon */
+.input-addon-group {
+  display: flex;
+  height: 50px;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #FFFFFF;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-addon-group:focus-within {
+  border-color: #6366F1;
+  box-shadow: 0 0 0 3.5px rgba(99, 102, 241, 0.2);
+}
+
+.form-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: 16.5px; /* 16–17px, readable dark color */
+  font-weight: 600;
+  color: #0F172A;
+  background: transparent;
+}
+
+.form-input::placeholder {
+  color: #64748B;
+  font-weight: 500;
+}
+
+.input-addon-text {
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 15.5px;
+  font-weight: 600;
+  border-left: 1px solid #CBD5E1;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Predict Full Width Gradient Button */
+.btn-predict-gradient {
+  width: 100%;
+  height: 52px;
+  border-radius: 14px;
+  border: none;
+  background: var(--grad-btn-predict);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 17.5px; /* 17–18px, font weight 700 */
+  font-weight: 700;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.28);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  margin-top: 10px;
+  white-space: nowrap;
+}
+
+.btn-predict-gradient:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.38), 0 0 16px rgba(236, 72, 153, 0.2);
+}
+
+.btn-predict-gradient:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-predict-gradient:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.sparkle-svg-icon {
+  width: 20px;
+  height: 20px;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.predict-alert {
+  margin-top: 10px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  background: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+}
+
+/* ==========================================================================
+   Right Card: Estimated Price (2027) (Separate Card, Soft Subtle Green Glow)
+   ========================================================================== */
+.estimated-price-panel {
+  background: var(--price-card-bg);
+  border: 1px solid var(--price-card-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 
+    0 12px 32px rgba(16, 185, 129, 0.06),
+    0 2px 8px rgba(16, 185, 129, 0.03),
+    0 0 22px rgba(16, 185, 129, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.estimated-price-panel:hover {
+  box-shadow: 
+    0 16px 36px rgba(16, 185, 129, 0.08),
+    0 4px 12px rgba(16, 185, 129, 0.04),
+    0 0 28px rgba(16, 185, 129, 0.08);
+}
+
+.price-icon-squircle {
+  background: var(--price-card-icon-bg);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.price-house-icon {
+  color: #059669;
+}
+
+.text-green-title {
+  color: #064E3B; /* Darker green for header title */
+}
+
+.text-green-sub {
+  color: #047857; /* Darker green for header subtitle */
+}
+
+/* Centered Empty State */
+.price-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+  padding: 16px 14px;
+}
+
+.empty-state-icon-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #DCFCE7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+
+.empty-analytics-svg {
+  width: 28px;
+  height: 28px;
+  color: #059669;
+}
+
+.empty-state-title {
+  font-size: clamp(21px, 1.5vw, 23px); /* 21–23px, font weight 700 */
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.3px;
+  margin-bottom: 8px;
+}
+
+.empty-state-subtitle {
+  font-size: 16px; /* 16px supporting instructions with comfortable line spacing */
+  font-weight: 500;
+  color: #334155;
+  max-width: 440px;
+  line-height: 1.55;
+}
+
+/* Dynamic Calculated Result State */
+.price-result-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+  padding: 12px 14px;
+}
+
+.price-result-amount {
+  font-size: clamp(36px, 3.2vw, 48px); /* Large bold focus */
+  font-weight: 800;
+  color: #064E3B;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.price-result-words {
+  font-size: 16px; /* 16px readable green */
+  font-weight: 600;
+  color: #047857;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.prediction-meta-tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.meta-tag {
+  background: rgba(5, 150, 105, 0.14);
+  color: #064E3B;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.meta-dot {
+  font-size: 10px;
+  color: #059669;
+}
+
+/* Light-Green Informational Box at Bottom */
+.price-info-callout {
+  background: #DCFCE7;
+  border: 1px solid #BBF7D0;
+  border-radius: 12px;
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.info-icon-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-i-svg {
+  width: 20px;
+  height: 20px;
+  color: #047857;
+}
+
+.info-callout-text {
+  font-size: 14.5px; /* 14–15px, font weight 500, darker green */
+  color: #064E3B;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+    min-height: auto;
+    gap: 16px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 100%;
+    height: 220px;
+    margin-top: 8px;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .bottom-split-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 16px 14px 24px;
+  }
+
+  .upload-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .upload-cards-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

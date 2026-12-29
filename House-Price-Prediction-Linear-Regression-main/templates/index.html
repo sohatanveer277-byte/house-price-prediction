@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>House Price Prediction Using Linear Regression</title>
+  <!-- Google Fonts: Inter and Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Global SVG Gradients -->
+  <svg width="0" height="0" style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="cloud-linear-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4F46E5" />
+        <stop offset="100%" stop-color="#8B5CF6" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Ambient background glow elements -->
+  <div class="ambient-glow glow-top-left"></div>
+  <div class="ambient-glow glow-top-right"></div>
+  <div class="ambient-glow glow-bottom-center"></div>
+
+  <div class="app-container">
+    <!-- Header & Hero Section -->
+    <header class="hero-section">
+      <div class="hero-content">
+        <div class="hero-header-top">
+          <!-- House Icon in Gradient Squircle -->
+          <div class="hero-icon-squircle">
+            <svg class="hero-house-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.5L2 11.5H5V21.5C5 22.05 5.45 22.5 6 22.5H10V16.5C10 15.95 10.45 15.5 11 15.5H13C13.55 15.5 14 15.95 14 16.5V22.5H18C18.55 22.5 19 22.05 19 21.5V11.5H22L12 2.5Z"/>
+            </svg>
+          </div>
+          <div class="hero-headings">
+            <h1 class="hero-title">House Price <span class="gradient-text">Prediction</span></h1>
+            <p class="hero-subtitle">Using Linear Regression</p>
+          </div>
+        </div>
+        <p class="hero-description">
+          Upload the house price data for each year (2022 – 2026) and get the estimated price for the selected number of bedrooms and area.
+        </p>
+      </div>
+
+      <!-- Luxury House Visual in Upper-Right Background -->
+      <div class="hero-visual">
+        <img src="{{ url_for('static', filename='images/luxury_house_clean.png') }}" alt="Modern Luxury House" class="luxury-house-image" />
+      </div>
+    </header>
+
+    <!-- Main Content Area: Top Upload Card + Bottom Split Cards -->
+    <main class="dashboard-layout">
+      <!-- 1. FULL-WIDTH HISTORICAL DATA UPLOAD SECTION -->
+      <section class="card upload-main-card">
+        <div class="card-header">
+          <div class="header-left">
+            <div class="header-icon-squircle">
+              <!-- Database / Stack Icon -->
+              <svg class="header-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+            </div>
+            <div class="header-text-container">
+              <h2 class="card-title">Upload Historical Data (2022 – 2026)</h2>
+              <p class="card-subtitle">Upload a CSV or Excel file for each year. Each file should contain Area, Bedrooms and Price.</p>
+            </div>
+          </div>
+          <!-- 5/5 Datasets Ready status indicator at upper-right -->
+          <div class="upload-progress-badge" id="upload-progress-badge">
+            <span class="badge-check-circle">
+              <svg class="badge-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span id="progress-text">0/5 Datasets Ready</span>
+          </div>
+        </div>
+
+        <!-- 5 Horizontal Year Upload Cards -->
+        <div class="upload-cards-grid">
+          <!-- 2022 Card -->
+          <div class="year-upload-card card-theme-blue" data-year="2022">
+            <div class="year-badge">2022</div>
+            <div class="drop-zone" id="drop-zone-2022">
+              <input type="file" id="file-input-2022" class="file-input-hidden" accept=".csv, .xlsx, .xls">
+              
+              <!-- Idle State -->
+              <div class="drop-state drop-state-idle">
+                <div class="cloud-icon-wrapper">
+                  <svg class="cloud-upload-svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                  </svg>
+                </div>
+                <p class="drop-instruction">Drag &amp; drop your file here</p>
+                <span class="or-separator">or</span>
+                <button type="button" class="btn-browse" onclick="triggerFileInput(2022)">Browse File</button>
+                <div class="file-formats-text">
+                  <span>CSV / Excel</span>
+                  <span class="ext-note">(.csv, .xlsx)</span>
+                </div>
+              </div>
+
+              <!-- Uploading State -->
+              <div class="drop-state drop-state-loading" style="display: none;">
+                <div class="spinner"></div>
+                <p class="loading-text">Validating...</p>
+              </div>
+
+              <!-- Success State -->
+              <div class="drop-state drop-state-success" style="display: none;">
+                <div class="status-icon success-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <p class="file-name" title=""></p>
+                <div class="file-rows-badge">
+                  <svg class="badge-db-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  </svg>
+                  <span class="record-count-text">0 records</span>
+                </div>
+                <button type="button" class="btn-remove-file" onclick="removeYearFile(2022)" title="Remove 2022 dataset">
+                  <svg class="trash-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                  Remove
+                </button>
+              </div>
+
+              <!-- Error State -->
+              <div class="drop-state drop-state-error" style="display: none;">
+                <div class="status-icon error-icon">✕</div>
+                <p class="error-msg"></p>
+                <button type="button" class="btn-retry" onclick="triggerFileInput(2022)">Try Again</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2023 Card -->
+          <div class="year-upload-card card-theme-purple" data-year="2023">
+            <div class="year-badge">2023</div>
+            <div class="drop-zone" id="drop-zone-2023">
+              <input type="file" id="file-input-2023" class="file-input-hidden" accept=".csv, .xlsx, .xls">
+              
+              <!-- Idle State -->
+              <div class="drop-state drop-state-idle">
+                <div class="cloud-icon-wrapper">
+                  <svg class="cloud-upload-svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                  </svg>
+                </div>
+                <p class="drop-instruction">Drag &amp; drop your file here</p>
+                <span class="or-separator">or</span>
+                <button type="button" class="btn-browse" onclick="triggerFileInput(2023)">Browse File</button>
+                <div class="file-formats-text">
+                  <span>CSV / Excel</span>
+                  <span class="ext-note">(.csv, .xlsx)</span>
+                </div>
+              </div>
+
+              <!-- Loading State -->
+              <div class="drop-state drop-state-loading" style="display: none;">
+                <div class="spinner"></div>
+                <p class="loading-text">Validating...</p>
+              </div>
+
+              <!-- Success State -->
+              <div class="drop-state drop-state-success" style="display: none;">
+                <div class="status-icon success-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <p class="file-name" title=""></p>
+                <div class="file-rows-badge">
+                  <svg class="badge-db-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  </svg>
+                  <span class="record-count-text">0 records</span>
+                </div>
+                <button type="button" class="btn-remove-file" onclick="removeYearFile(2023)" title="Remove 2023 dataset">
+                  <svg class="trash-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                  Remove
+                </button>
+              </div>
+
+              <!-- Error State -->
+              <div class="drop-state drop-state-error" style="display: none;">
+                <div class="status-icon error-icon">✕</div>
+                <p class="error-msg"></p>
+                <button type="button" class="btn-retry" onclick="triggerFileInput(2023)">Try Again</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2024 Card -->
+          <div class="year-upload-card card-theme-pink" data-year="2024">
+            <div class="year-badge">2024</div>
+            <div class="drop-zone" id="drop-zone-2024">
+              <input type="file" id="file-input-2024" class="file-input-hidden" accept=".csv, .xlsx, .xls">
+              
+              <!-- Idle State -->
+              <div class="drop-state drop-state-idle">
+                <div class="cloud-icon-wrapper">
+                  <svg class="cloud-upload-svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                  </svg>
+                </div>
+                <p class="drop-instruction">Drag &amp; drop your file here</p>
+                <span class="or-separator">or</span>
+                <button type="button" class="btn-browse" onclick="triggerFileInput(2024)">Browse File</button>
+                <div class="file-formats-text">
+                  <span>CSV / Excel</span>
+                  <span class="ext-note">(.csv, .xlsx)</span>
+                </div>
+              </div>
+
+              <!-- Loading State -->
+              <div class="drop-state drop-state-loading" style="display: none;">
+                <div class="spinner"></div>
+                <p class="loading-text">Validating...</p>
+              </div>
+
+              <!-- Success State -->
+              <div class="drop-state drop-state-success" style="display: none;">
+                <div class="status-icon success-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <p class="file-name" title=""></p>
+                <div class="file-rows-badge">
+                  <svg class="badge-db-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  </svg>
+                  <span class="record-count-text">0 records</span>
+                </div>
+                <button type="button" class="btn-remove-file" onclick="removeYearFile(2024)" title="Remove 2024 dataset">
+                  <svg class="trash-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                  Remove
+                </button>
+              </div>
+
+              <!-- Error State -->
+              <div class="drop-state drop-state-error" style="display: none;">
+                <div class="status-icon error-icon">✕</div>
+                <p class="error-msg"></p>
+                <button type="button" class="btn-retry" onclick="triggerFileInput(2024)">Try Again</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2025 Card -->
+          <div class="year-upload-card card-theme-peach" data-year="2025">
+            <div class="year-badge">2025</div>
+            <div class="drop-zone" id="drop-zone-2025">
+              <input type="file" id="file-input-2025" class="file-input-hidden" accept=".csv, .xlsx, .xls">
+              
+              <!-- Idle State -->
+              <div class="drop-state drop-state-idle">
+                <div class="cloud-icon-wrapper">
+                  <svg class="cloud-upload-svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                  </svg>
+                </div>
+                <p class="drop-instruction">Drag &amp; drop your file here</p>
+                <span class="or-separator">or</span>
+                <button type="button" class="btn-browse" onclick="triggerFileInput(2025)">Browse File</button>
+                <div class="file-formats-text">
+                  <span>CSV / Excel</span>
+                  <span class="ext-note">(.csv, .xlsx)</span>
+                </div>
+              </div>
+
+              <!-- Loading State -->
+              <div class="drop-state drop-state-loading" style="display: none;">
+                <div class="spinner"></div>
+                <p class="loading-text">Validating...</p>
+              </div>
+
+              <!-- Success State -->
+              <div class="drop-state drop-state-success" style="display: none;">
+                <div class="status-icon success-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <p class="file-name" title=""></p>
+                <div class="file-rows-badge">
+                  <svg class="badge-db-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  </svg>
+                  <span class="record-count-text">0 records</span>
+                </div>
+                <button type="button" class="btn-remove-file" onclick="removeYearFile(2025)" title="Remove 2025 dataset">
+                  <svg class="trash-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                  Remove
+                </button>
+              </div>
+
+              <!-- Error State -->
+              <div class="drop-state drop-state-error" style="display: none;">
+                <div class="status-icon error-icon">✕</div>
+                <p class="error-msg"></p>
+                <button type="button" class="btn-retry" onclick="triggerFileInput(2025)">Try Again</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2026 Card -->
+          <div class="year-upload-card card-theme-mint" data-year="2026">
+            <div class="year-badge">2026</div>
+            <div class="drop-zone" id="drop-zone-2026">
+              <input type="file" id="file-input-2026" class="file-input-hidden" accept=".csv, .xlsx, .xls">
+              
+              <!-- Idle State -->
+              <div class="drop-state drop-state-idle">
+                <div class="cloud-icon-wrapper">
+                  <svg class="cloud-upload-svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                  </svg>
+                </div>
+                <p class="drop-instruction">Drag &amp; drop your file here</p>
+                <span class="or-separator">or</span>
+                <button type="button" class="btn-browse" onclick="triggerFileInput(2026)">Browse File</button>
+                <div class="file-formats-text">
+                  <span>CSV / Excel</span>
+                  <span class="ext-note">(.csv, .xlsx)</span>
+                </div>
+              </div>
+
+              <!-- Loading State -->
+              <div class="drop-state drop-state-loading" style="display: none;">
+                <div class="spinner"></div>
+                <p class="loading-text">Validating...</p>
+              </div>
+
+              <!-- Success State -->
+              <div class="drop-state drop-state-success" style="display: none;">
+                <div class="status-icon success-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <p class="file-name" title=""></p>
+                <div class="file-rows-badge">
+                  <svg class="badge-db-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  </svg>
+                  <span class="record-count-text">0 records</span>
+                </div>
+                <button type="button" class="btn-remove-file" onclick="removeYearFile(2026)" title="Remove 2026 dataset">
+                  <svg class="trash-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  </svg>
+                  Remove
+                </button>
+              </div>
+
+              <!-- Error State -->
+              <div class="drop-state drop-state-error" style="display: none;">
+                <div class="status-icon error-icon">✕</div>
+                <p class="error-msg"></p>
+                <button type="button" class="btn-retry" onclick="triggerFileInput(2026)">Try Again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SPLIT SECTION: PREDICTION & ESTIMATED PRICE SIDE BY SIDE (~50% / ~50%) -->
+      <div class="bottom-split-row">
+        <!-- LEFT CARD: Predict House Price -->
+        <section class="card predict-main-card">
+          <div class="card-header">
+            <div class="header-left">
+              <div class="header-icon-squircle">
+                <!-- Analytics / Bar Chart Icon -->
+                <svg class="header-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 20V10"></path>
+                  <path d="M12 20V4"></path>
+                  <path d="M6 20v-6"></path>
+                </svg>
+              </div>
+              <div class="header-text-container">
+                <h2 class="card-title">Predict House Price</h2>
+                <p class="card-subtitle">Enter the details to calculate 2027 estimate.</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="prediction-form" onsubmit="handlePrediction(event)">
+            <!-- Input 1: Number of Bedrooms -->
+            <div class="form-group">
+              <label class="form-label">Number of Bedrooms</label>
+              <div class="bhk-options-group" role="radiogroup" aria-label="Number of Bedrooms">
+                <button type="button" class="btn-bhk" data-bhk="1" onclick="selectBedrooms(1)">1 BHK</button>
+                <button type="button" class="btn-bhk active" data-bhk="2" onclick="selectBedrooms(2)">2 BHK</button>
+                <button type="button" class="btn-bhk" data-bhk="3" onclick="selectBedrooms(3)">3 BHK</button>
+                <button type="button" class="btn-bhk" data-bhk="4" onclick="selectBedrooms(4)">4 BHK</button>
+              </div>
+            </div>
+
+            <!-- Input 2: Area (sq. ft.) -->
+            <div class="form-group">
+              <label for="area-input" class="form-label">Area (sq. ft.)</label>
+              <div class="input-addon-group">
+                <input 
+                  type="number" 
+                  id="area-input" 
+                  class="form-input" 
+                  placeholder="e.g. 1200" 
+                  min="1" 
+                  step="any" 
+                  required 
+                />
+                <span class="input-addon-text">sq. ft.</span>
+              </div>
+            </div>
+
+            <!-- Predict Button (Purple-to-Pink Gradient) -->
+            <button type="submit" id="btn-predict" class="btn-predict-gradient">
+              <svg class="sparkle-svg-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 2L12.39 7.61L18 10L12.39 12.39L10 18L7.61 12.39L2 10L7.61 7.61L10 2Z"/>
+                <path d="M19 15L20.19 17.81L23 19L20.19 20.19L19 23L17.81 20.19L15 19L17.81 17.81L19 15Z"/>
+              </svg>
+              <span id="btn-predict-text">Predict Estimated Price</span>
+            </button>
+          </form>
+
+          <!-- Prediction Alert / Validation Message -->
+          <div id="predict-alert" class="predict-alert" style="display: none;"></div>
+        </section>
+
+        <!-- RIGHT CARD: Estimated Price (2027) (Separate Card with Subtle Green Tint) -->
+        <section class="card estimated-price-panel">
+          <div class="card-header">
+            <div class="header-left">
+              <div class="header-icon-squircle price-icon-squircle">
+                <!-- House Icon in Mint Squircle -->
+                <svg class="header-svg-icon price-house-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+              </div>
+              <div class="header-text-container">
+                <h2 class="card-title text-green-title">Estimated Price (2027)</h2>
+                <p class="card-subtitle text-green-sub">Based on uploaded data using Linear Regression</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State (Centered Placeholder Before Prediction) -->
+          <div class="price-empty-state" id="price-empty-state">
+            <div class="empty-state-icon-box">
+              <svg class="empty-analytics-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 20V10"></path>
+                <path d="M12 20V4"></path>
+                <path d="M6 20v-6"></path>
+              </svg>
+            </div>
+            <h3 class="empty-state-title">Your estimated price will appear here.</h3>
+            <p class="empty-state-subtitle">Upload the datasets and enter the property details, then click on Predict Estimated Price.</p>
+          </div>
+
+          <!-- Calculated Result State (Shown Dynamically After Prediction) -->
+          <div class="price-result-state" id="price-result-state" style="display: none;">
+            <div class="price-result-amount" id="price-card-amount">₹ --,--,---</div>
+            <div class="price-result-words" id="price-card-words">Fifty Four Lakhs Forty Thousand Rupees (Approx.)</div>
+            
+            <!-- Compact metadata tags: 2 BHK • 1,200 sq. ft. • Target: 2027 -->
+            <div class="prediction-meta-tags" id="prediction-meta-tags">
+              <span class="meta-tag" id="meta-bhk">2 BHK</span>
+              <span class="meta-dot">•</span>
+              <span class="meta-tag" id="meta-area">1,200 sq. ft.</span>
+              <span class="meta-dot">•</span>
+              <span class="meta-tag" id="meta-year">Year: 2027</span>
+            </div>
+          </div>
+
+          <!-- Light-Green Informational Box at Bottom -->
+          <div class="price-info-callout">
+            <div class="info-icon-circle">
+              <svg class="info-i-svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+              </svg>
+            </div>
+            <p class="info-callout-text">
+              This is an estimated price for 2027 based on the uploaded historical data using Linear Regression. Actual market prices may vary.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

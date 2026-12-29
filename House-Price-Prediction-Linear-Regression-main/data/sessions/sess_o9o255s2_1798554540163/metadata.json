@@ -1,0 +1,32 @@
+{
+  "2022": {
+    "uploaded": true,
+    "original_filename": "data_2022.csv",
+    "records": 54,
+    "dropped_invalid_rows": 0
+  },
+  "2023": {
+    "uploaded": true,
+    "original_filename": "data_2023.csv",
+    "records": 54,
+    "dropped_invalid_rows": 0
+  },
+  "2024": {
+    "uploaded": true,
+    "original_filename": "data_2024.csv",
+    "records": 54,
+    "dropped_invalid_rows": 0
+  },
+  "2025": {
+    "uploaded": true,
+    "original_filename": "data_2025.xlsx",
+    "records": 54,
+    "dropped_invalid_rows": 0
+  },
+  "2026": {
+    "uploaded": true,
+    "original_filename": "data_2026.xlsx",
+    "records": 54,
+    "dropped_invalid_rows": 0
+  }
+}
