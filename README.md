@@ -1,4 +1,5 @@
 House Price Prediction Using Linear Regression
+
 A modern, full-stack machine learning web application titled “House Price Prediction Using Linear Regression”. The application features an AI-inspired glassmorphism frontend, a Python Flask REST backend, multi-year historical dataset file uploads (CSV/Excel) for five individual years (2022–2026), automated machine learning training with Scikit-learn, and dynamic Indian Rupee (₹) price estimation with Indian numbering system word conversions.
 
 1. Features
